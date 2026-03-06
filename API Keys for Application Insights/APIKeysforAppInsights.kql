@@ -1,0 +1,8 @@
+// Find any Application Insights resources that allow local authentication (API Key)
+resources
+| where type == 'microsoft.insights/components'
+| where isnull(properties.DisableLocalAuth) or properties.DisableLocalAuth == false
+
+// Find any API keys that have been created for Application Insights resources
+resources
+| where type == 'microsoft.insights/components/APIKeys'
